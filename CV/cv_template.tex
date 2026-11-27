@@ -94,8 +94,9 @@
 \begin{itemize}
 ((* for e in entries *))
 ((* set bold = not (e.plain or plain_titles) *))
-    \item ((* if e.url *))\href{((( e.url | url )))}{((* endif *))((* if bold *))\textbf{((( e.title | md )))}((* else *))((( e.title | md )))((* endif *))((* if e.url *))}((* endif *))((* if e.extra *)) ((( e.extra | md )))((* endif *))((* if e.organisation *)), ((( e.organisation | md )))((* endif *))((* if e.tag *)) \cvtag{((( e.tag | md )))}((* endif *))((* if e.date *)) \hfill ((( e.date | tex )))((* endif *))((* if e.details *))\\
-    ((( e.details | md_lines )))((* endif *))
+    \item ((* if e.url *))\href{((( e.url | url )))}{((* endif *))((* if bold *))\textbf{((( e.title | md )))}((* else *))((( e.title | md )))((* endif *))((* if e.url *))}((* endif *))((* if e.extra *)) ((( e.extra | md )))((* endif *))((* if e.organisation *)), ((( e.organisation | md )))((* endif *))((* set long_tag = e.tag and e.tag | length > 40 *))((* if e.tag and not long_tag *)) \cvtag{((( e.tag | md )))}((* endif *))((* if e.date *)) \hfill ((( e.date | tex )))((* endif *))((* if long_tag *))\\
+    \cvtag{((( e.tag | md )))}((* endif *))((* set details = [e.details, e.cv_details] | select | join('\n') *))((* if details *))\\
+    ((( details | md_lines )))((* endif *))
 
 ((* endfor *))
 \end{itemize}
@@ -217,7 +218,7 @@
 \begin{itemize}
 ((* for m in g.modules *))
 ((* set level = [m.level, m.note] | select | join(', ') *))
-    \item ((( m.name | md )))((* if level *)) \paren{((( level | tex )))}((* endif *))((* if m.tools *)) \cvtag{((( m.tools | tex )))}((* endif *))((* if m.dates *)) \hfill ((( m.dates | tex )))((* endif *))
+    \item ((( m.name | md )))((* if level *)) \paren{((( level | tex )))}((* endif *))((* if m.tools *)) \cvtag{((( m.tools | tex )))}((* endif *))((* if m.link_on_cv and m.link_url *)) \cvlink{((( m.link_url | url )))}{Link}((* endif *))((* if m.dates *)) \hfill ((( m.dates | tex )))((* endif *))
 
 ((* endfor *))
 \end{itemize}

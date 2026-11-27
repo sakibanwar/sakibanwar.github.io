@@ -23,6 +23,7 @@ DATA = ROOT / "_data"
 BUILD = ROOT / "CV" / "build"
 
 SECTION_TITLES = {
+    "jmp": "Job Market Paper",
     "published": "Publications",
     "working": "Working Papers",
     "progress": "Work in Progress",
@@ -156,13 +157,16 @@ def build_context():
     cv = load("cv")
 
     papers = on_cv(research.get("papers"))
+    for p in papers:
+        if p.get("job_market_paper"):
+            p["status"] = "jmp"
     research_groups = [
         {"status": s, "title": t, "papers": [p for p in papers if p.get("status") == s]}
         for s, t in SECTION_TITLES.items()
     ]
     research_section = next((s for s in cv.get("sections") or [] if s.get("type") == "research"), {})
     if research_section.get("publications_oldest_first"):
-        research_groups[0]["papers"].reverse()
+        research_groups[1]["papers"].reverse()
     talk_list = on_cv(talks.get("talks"))
     talk_groups = [
         {"title": t, "talks": [x for x in talk_list if x.get("type", "conference") == k]}

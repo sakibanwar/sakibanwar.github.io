@@ -20,6 +20,8 @@ interests:
 #   links     extra buttons / CV links, e.g. arXiv, SSRN, Pre-registration
 #   abstract  website only
 #   hide_from_cv / hide_from_website   set to true to keep a paper off one of them
+#   job_market_paper   true puts the paper under its own "Job Market Paper" heading,
+#                      above Publications, on the website and in the CV
 papers:
   - title: Public Good Provision with a Governor
     status: published
@@ -108,7 +110,6 @@ papers:
     coauthors:
       - Konstantinos Georgalos
       - Sonali SenGupta
-    note: "**Submitted**"
     ranking: ABS/AJG 3, CNRS 1
     links:
       - label: arXiv
@@ -133,9 +134,10 @@ papers:
 
   - title: "Playing Against the Machine: Cooperation, Communication, and Strategy Heterogeneity in Repeated Prisoner's Dilemma"
     status: working
+    job_market_paper: true
     coauthors:
       - Konstantinos Georgalos
-    note: "**Reject and Resubmit** at ***Experimental Economics***"
+    note: "**Under Review** at ***Experimental Economics*** after Reject and Resubmit"
     ranking: ABS/AJG 3, CNRS 1
     links:
       - label: arXiv

@@ -45,6 +45,10 @@ content:
                   label: Working paper
                 - name: progress
                   label: Work in progress
+          - name: job_market_paper
+            label: Job market paper
+            description: Shows the paper under its own "Job Market Paper" heading, above Publications.
+            type: boolean
           - name: coauthors
             label: Co-authors
             description: Full names. The CV shortens them to initials (K. Georgalos) automatically.
@@ -64,7 +68,7 @@ content:
             type: string
           - name: note
             label: Status note
-            description: e.g. **Submitted** or **Reject and Resubmit** at ***Experimental Economics*** (**bold**, *italic*)
+            description: e.g. **Submitted** or **Under Review** at ***Experimental Economics*** (**bold**, *italic*)
             type: string
           - name: ranking
             label: Journal ranking (PDF CV only)
@@ -305,6 +309,9 @@ content:
                   - name: link_url
                     label: Button link (website)
                     type: string
+                  - name: link_on_cv
+                    label: Also print [Link] in the PDF CV
+                    type: boolean
                   - name: hide_from_cv
                     label: Hide from PDF CV
                     type: boolean
@@ -396,6 +403,9 @@ content:
                 type: text
               - name: website_details
                 label: Extra details (website only)
+                type: text
+              - name: cv_details
+                label: Extra details (PDF CV only)
                 type: text
               - name: url
                 label: Link

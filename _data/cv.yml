@@ -17,8 +17,13 @@
 # Text fields understand **bold**, *italic* and [links](https://example.com).
 # "details" can have several lines; each becomes its own line.
 # "website_details" is an extra line shown only on the website.
+# "cv_details" is an extra line shown only in the PDF.
 # "needspace" (PDF layout): start a new page if fewer than this many lines are left.
 sections:
+  - title: Research Fields
+    type: text
+    text: Behavioural and Experimental Economics, Game Theory, Public Economics
+
   - title: Employment
     type: entries
     entries:
@@ -38,6 +43,9 @@ sections:
         details: |-
           EPSRC funded project (**DecarboN8**): *"Understanding and Modelling Electric Vehicle (EV) Charging Behaviour Using Choice Modelling"*
           PI: Trivikram Dokka, Department of Management Science, Lancaster University
+        cv_details: >-
+          Analysed over 130,000 home charging events; wrote two interim reports and gave two
+          briefings for the industry data partner, EA Technology
       - title: Graduate Teaching Assistant
         organisation: Lancaster University Management School
         date: Oct 2016–Jul 2020
@@ -52,6 +60,7 @@ sections:
         organisation: Lancaster University
         date: "2020"
         details: "*Thesis*: Essays in Public Economics; *Advisors*: Prof. Alexander Matros & Dr. Sonali SenGupta"
+        cv_details: "*Examiners*: Prof. Siddhartha Bandyopadhyay & Dr. Konstantinos Georgalos"
         website_details: "Passed with no corrections. Examiners: Prof. Siddhartha Bandyopadhyay & Dr Konstantinos Georgalos"
       - title: MRes Economics
         organisation: University of Essex
@@ -151,11 +160,11 @@ sections:
         text: oTree, Django, HTML, Google Colab, Jupyter Book, Streamlit, Power BI
       - label: Other
         text: LaTeX, Microsoft Office
-      - label: Membership
-        text: Behavioural and Experimental Economists working in the UK (BEE UK)
-        space_before: true
       - label: Refereeing
         text: "*Journal of Economic Behavior & Organization*, *Southern Economic Journal*, *Frontiers in Behavioral Economics*, *Communications Psychology*"
+        space_before: true
+      - label: Membership
+        text: "[Behavioural and Experimental Economists UK (BEE UK) network](https://www.bee-uk.org/members/)"
 
   - title: Skills
     type: lines
@@ -189,13 +198,23 @@ sections:
         text: >-
           Joby Page (2023), Michael Dela Fuente (2023), Lucy Welby (2024), George Asprey (2025),
           Benjamin McLean (2025), Thomas Reeve (2025), Vedika Joshi (2026)
+      - label: Masters Consulting Project
+        text: >-
+          supervised MSc students running a controlled test of an organic social-media
+          campaign for a Winchester creative studio, measuring website traffic and in-store
+          footfall
 
   - title: Administrative Responsibilities
+    needspace: 6
     type: entries
     plain_titles: true
     entries:
-      - title: Faculty Postgraduate Research Degrees Lead
-        tag: Oversee 25+ doctoral students
+      - title: Interim Programme Leader, BSc Economics and Finance
+        tag: Covering a colleague's leave
+        date: Sep 2026–Present
+      - title: Faculty Postgraduate Research Lead
+        organisation: Faculty of Business and Law
+        tag: Oversee 25+ doctoral students; member, University Postgraduate Research Committee
         date: Jan 2024–Present
       - title: Personal Academic Tutor
         date: Sep 2022–Present
@@ -220,6 +239,4 @@ sections:
   - title: Personal
     type: text
     hide_from_website: true
-    text: >-
-      Right to work in the UK (Indefinite Leave to Remain); no sponsorship required.
-      Bangladeshi citizen.
+    text: Bangladeshi citizen; Indefinite Leave to Remain in the UK.
