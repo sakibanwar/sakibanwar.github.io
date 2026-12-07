@@ -1,6 +1,6 @@
 {%- assign paper = include.paper -%}
 {%- assign paper_id = paper.title | slugify -%}
-<li class="paper">
+<li class="paper" id="{{ paper_id }}">
   <h3 class="paper-title">
     {%- if paper.url and paper.url != "" -%}
     <a href="{% include url.html u=paper.url %}">{{ paper.title }}</a>

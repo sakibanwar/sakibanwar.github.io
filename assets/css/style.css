@@ -102,7 +102,7 @@ a:hover { color: var(--maroon-dark); text-decoration-thickness: 2px; }
 
 .bio { font-size: 1.1rem; line-height: 1.75; max-width: 680px; }
 .bio p { margin: 0 0 1.1em; }
-.bio p:first-child { font-size: 1.3rem; font-weight: 300; }
+.bio > p:first-of-type { font-size: 1.3rem; font-weight: 300; }
 .bio a { color: var(--white); }
 .bio a:hover { color: var(--accent-tint); }
 
@@ -123,6 +123,40 @@ a:hover { color: var(--maroon-dark); text-decoration-thickness: 2px; }
   .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .map iframe { height: 240px; }
 }
+
+/* ---------------- Home page news (_includes/news.html) ---------------- */
+.news ul, .news ol { list-style: none; margin: 0; padding: 0; }
+.news time { display: block; letter-spacing: .04em; }
+.news-who { font-size: .92rem; }
+
+/* news_style: section (a News section below the bio) */
+.news-section { padding: 48px 0 8px; }
+.news-section h2 { font-weight: 400; color: var(--accent); font-size: 1.6rem; margin: 0 0 18px; }
+.news-section ol { border-left: 2px solid var(--line); }
+.news-section li { position: relative; padding: 0 0 22px 24px; }
+.news-section li::before {
+  content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--accent);
+}
+.news-section time { font-size: .85rem; color: var(--muted); text-transform: uppercase; }
+.news-section .news-what { font-size: 1.05rem; }
+.news-section .news-paper { margin-top: 2px; }
+.news-section .news-who { color: var(--muted); }
+
+/* news_style: card (a box in the maroon band, above the bio) */
+.news-card {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); border-radius: 6px;
+  padding: 16px 20px; margin-bottom: 28px; font-size: 1rem; line-height: 1.55;
+}
+.news-card h2 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--white);
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.news-card h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f3c26b; }
+.news-card li { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.news-card li:first-child { border-top: 0; padding-top: 2px; }
+.news-card time { font-size: .82rem; opacity: .75; }
+.news-card .news-who { opacity: .8; }
 
 /* ---------------- Inner pages ---------------- */
 .page-banner { background: var(--maroon); color: var(--white); padding: 44px 0 40px; }

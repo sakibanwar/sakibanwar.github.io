@@ -30,6 +30,17 @@ nav:
 # (see .github/workflows/build.yml), so there is nothing to upload by hand.
 cv_pdf: /assets/cv/Sakib_Anwar_CV.pdf
 
+# Home page news. A paper shows there when its "news_date" is set in _data/research.yml,
+# and drops off by itself this many months later: 2 or 3.
+news_months: 3
+# How often the site rebuilds itself to clear out old news: daily or weekly (Friday night).
+# Visitors never see old news either way: their browser hides it on the day it expires.
+news_rebuild: daily
+# Where the news appears on the home page:
+#   section  a "News" section below the bio (default)
+#   card     a "Latest news" box in the maroon band, above the bio
+news_style: section
+
 # Google Analytics 4 Measurement ID (starts with G-). Leave empty to switch
 # analytics and the cookie banner off.
 google_analytics: "G-XC86MJ85NL"

@@ -1,0 +1,70 @@
+{%- comment -%}
+  Home page news: every paper in _data/research.yml with a "news_date" shows here,
+  newest first, for site.news_months months (set in _config.yml). The message is the
+  paper's status note (or "Published in <journal>" for a published paper without one).
+
+  Old items disappear on their own twice over:
+    - the site rebuilds every night or every Friday night (news_rebuild in _config.yml,
+      see .github/workflows/build.yml) and leaves them out;
+    - assets/js/site.js hides any item past its data-expires date in the visitor's browser.
+
+  include.style: "section" (a News section below the bio) or "card" (a box in the
+  maroon band, above the bio).
+{%- endcomment -%}
+{%- comment -%} A month counts as 30.5 days: 2 months = 61 days, 3 months = 92 days. {%- endcomment -%}
+{%- assign news_months = site.news_months | default: 3 -%}
+{%- assign news_days = news_months | times: 30.5 | ceil -%}
+{%- assign news_window = news_days | times: 86400 -%}
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+
+{%- capture news_rows -%}
+  {%- for paper in site.data.research.papers -%}
+    {%- if paper.news_date == nil or paper.news_date == "" or paper.hide_from_website == true -%}{%- continue -%}{%- endif -%}
+    {%- assign start_s = paper.news_date | date: "%s" | plus: 0 -%}
+    {%- comment -%} Count from midday, so a clock change (BST/GMT) can't shift the end date by a day. {%- endcomment -%}
+    {%- assign end_s = start_s | plus: 43200 | plus: news_window -%}
+    {%- if end_s <= now_s -%}{%- continue -%}{%- endif -%}
+
+    {%- capture message -%}
+      {%- if paper.note and paper.note != "" -%}
+        {{ paper.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+      {%- elsif paper.status == "published" and paper.journal and paper.journal != "" -%}
+        <strong>Published</strong> in <em>{{ paper.journal }}</em>
+      {%- else -%}
+        <strong>Update</strong>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {{ start_s }}::<li data-expires="{{ end_s | date: '%Y-%m-%d' }}">
+      <time datetime="{{ start_s | date: '%Y-%m-%d' }}">{{ start_s | date: "%b %Y" }}</time>
+      <div class="news-what">{{ message | strip }}</div>
+      <div class="news-paper"><a href="{{ '/research/' | relative_url }}#{{ paper.title | slugify }}">{{ paper.title }}</a>
+        {%- if paper.coauthors and paper.coauthors.size > 0 %} <span class="news-who">(with {% include coauthors.html names=paper.coauthors %})</span>{% endif -%}
+      </div>
+    </li>@@news@@
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign news_rows = news_rows | strip | split: "@@news@@" | sort | reverse -%}
+{%- if news_rows.size > 0 -%}
+  {%- capture news_list -%}
+    {%- for row in news_rows -%}
+      {%- assign key = row | strip | split: "::" | first | append: "::" -%}
+      {{ row | strip | remove_first: key | strip }}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if include.style == "card" %}
+<aside class="news news-card" data-news aria-labelledby="news-title">
+  <h2 id="news-title">Latest news</h2>
+  <ul>{{ news_list }}</ul>
+</aside>
+  {%- else %}
+<section class="news news-section" data-news aria-labelledby="news-title">
+  <div class="wrap narrow">
+    <h2 id="news-title">News</h2>
+    <ol>{{ news_list }}</ol>
+  </div>
+</section>
+  {%- endif -%}
+{%- endif -%}

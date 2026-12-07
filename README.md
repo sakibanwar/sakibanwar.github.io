@@ -51,10 +51,30 @@ the personal email are PDF only.
 Examples:
 
 - **Paper accepted:** *Research & papers* → open it → Status: *Published*, fill in Journal
-  and "Volume, pages, year", clear the note → **Save**.
-- **New R&R:** change the note to `**Revise and Resubmit** at ***Journal Name***` → **Save**.
+  and "Volume, pages, year", clear the note, set **Home page news date** to today → **Save**.
+- **New R&R:** change the note to `**Revise and Resubmit** at ***Journal Name***`, set
+  **Home page news date** to today → **Save**.
 - **New talk:** *Talks & seminars* → add an entry → drag it to the top → **Save**.
 - **New grant:** *CV sections* → Grants and Awards → add an entry → **Save**.
+
+### Home page news
+
+When a paper's status changes (Reject and Resubmit, R&R, accepted, published), set its
+**Home page news date** (`news_date` in `_data/research.yml`). The home page then shows the
+paper's status note under **News**, newest first, with a link to the paper. A published paper
+with no note shows "Published in *Journal*".
+
+Each item drops off by itself 2 or 3 months later: visitors' browsers hide anything past its
+date, and the site also rebuilds itself to take it out of the page. A newer date on the same
+paper replaces its older item. When nothing is recent, the News section disappears.
+
+Three settings in `_config.yml`:
+
+| Setting | Options |
+|---|---|
+| `news_months` | `3` (default) or `2`: how long an item stays |
+| `news_rebuild` | `daily` (default, every night) or `weekly` (Friday nights) |
+| `news_style` | `section` (default, a News section below the bio) or `card` (a "Latest news" box in the maroon band, above the bio) |
 
 ## Editing on github.com
 

@@ -1,4 +1,5 @@
-# Runs on every change to the repository (including saves from Pages CMS):
+# Runs on every change to the repository (including saves from Pages CMS), and nightly or
+# weekly to clear out old home page news (news_rebuild in _config.yml):
 #   1. builds the PDF CV from the _data files
 #   2. builds the website with that PDF included
 #   3. publishes both together
@@ -9,6 +10,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # A nightly check at 22:30 UTC (22:30 UK winter time, 23:30 summer time) so home page
+  # news drops off once its time is up. news_rebuild in _config.yml decides whether it
+  # rebuilds every night (daily) or only on Friday nights (weekly).
+  schedule:
+    - cron: "30 22 * * *"
 
 permissions:
   contents: read
@@ -20,7 +26,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Edits always rebuild. The nightly run rebuilds only when news_rebuild allows it tonight.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      rebuild: ${{ steps.when.outputs.rebuild }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: when
+        run: |
+          rebuild=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            mode=$(sed -n 's/^news_rebuild:[[:space:]]*["'\'']*\([a-z]*\).*/\1/p' _config.yml)
+            if [ "$mode" = "weekly" ] && [ "$(date -u +%u)" != "5" ]; then rebuild=false; fi
+            echo "news_rebuild is '${mode:-daily}'; rebuild tonight: $rebuild"
+          fi
+          echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.rebuild == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

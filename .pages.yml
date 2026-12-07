@@ -70,6 +70,13 @@ content:
             label: Status note
             description: e.g. **Submitted** or **Under Review** at ***Experimental Economics*** (**bold**, *italic*)
             type: string
+          - name: news_date
+            label: Home page news date
+            description: >-
+              Set this when the status changes (R&R, accepted, published). The status note then shows
+              in the News on the home page for 3 months (or 2: news_months in _config.yml), and drops off by itself. Leave empty
+              for no news.
+            type: date
           - name: ranking
             label: Journal ranking (PDF CV only)
             description: e.g. ABS/AJG 3, CNRS 1

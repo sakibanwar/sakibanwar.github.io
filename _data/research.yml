@@ -16,6 +16,8 @@ interests:
 #   url       main link (journal page or DOI); the title links here, the CV prints [Link]
 #   journal / details   for published papers, e.g. "Experimental Economics" / "27, 820–853 (2024)"
 #   note      status text, e.g. "**Submitted**" (**bold**, *italic*)
+#   news_date date of a status change, e.g. "2026-12-07": puts the note on the home page
+#             news for 3 or 2 months (news_months in _config.yml), then it drops off by itself
 #   ranking   PDF CV only, e.g. "ABS/AJG 3, CNRS 1"
 #   links     extra buttons / CV links, e.g. arXiv, SSRN, Pre-registration
 #   abstract  website only
@@ -138,6 +140,7 @@ papers:
     coauthors:
       - Konstantinos Georgalos
     note: "**Revise and Resubmit** at ***Experimental Economics***"
+    news_date: "2026-12-07"
     ranking: ABS/AJG 3, CNRS 1
     links:
       - label: arXiv

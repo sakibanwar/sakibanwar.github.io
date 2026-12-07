@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign p = site.data.profile -%}
 {%- assign cv = site.cv_pdf -%}
+{%- assign news_style = site.news_style | default: "section" -%}
 
 <section class="hero-title">
   <div class="wrap">
@@ -23,10 +24,17 @@ layout: default
       {% include social.html %}
     </div>
     <div class="bio">
+      {%- if news_style == "card" %}
+      {% include news.html style="card" %}
+      {%- endif %}
       {{ content }}
     </div>
   </div>
 </section>
+
+{%- if news_style != "card" %}
+{% include news.html style="section" %}
+{%- endif %}
 
 <section class="contact" id="contact">
   <div class="wrap contact-grid">

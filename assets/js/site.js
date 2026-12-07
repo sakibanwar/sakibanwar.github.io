@@ -14,6 +14,17 @@
     a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.d;
   });
 
+  // Home page news: hide items whose time is up, even if the site has not been
+  // rebuilt since (see _includes/news.html). Removes the whole box when nothing is left.
+  var today = new Date();
+  today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+  document.querySelectorAll('[data-news]').forEach(function (box) {
+    box.querySelectorAll('[data-expires]').forEach(function (item) {
+      if (item.dataset.expires <= today) item.remove();
+    });
+    if (!box.querySelector('[data-expires]')) box.remove();
+  });
+
   // Show / hide paper abstracts
   document.querySelectorAll('[data-abstract]').forEach(function (btn) {
     btn.addEventListener('click', function () {
