@@ -5,12 +5,8 @@ layout: default
 {%- assign cv = site.cv_pdf -%}
 {%- assign news_style = site.news_style | default: "section" -%}
 
-<section class="hero-title">
-  <div class="wrap">
-    <h1>{{ p.name }}</h1>
-    <p>{{ p.position }}{% if p.affiliation and p.affiliation != "" %} &middot; {{ p.affiliation }}{% endif %}</p>
-  </div>
-</section>
+{%- comment -%} The page heading, for screen readers and search engines; the name shows in the header. {%- endcomment -%}
+<h1 class="visually-hidden">{{ p.name }}{% if p.position and p.position != "" %}, {{ p.position }}{% endif %}{% if p.affiliation and p.affiliation != "" %}, {{ p.affiliation }}{% endif %}</h1>
 
 <section class="band">
   <div class="wrap home-grid">
