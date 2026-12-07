@@ -94,7 +94,7 @@ a:hover { color: var(--maroon-dark); text-decoration-thickness: 2px; }
 /* ---------------- Home ---------------- */
 
 .band { background: var(--maroon); color: var(--white); }
-.home-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; padding-top: 56px; padding-bottom: 56px; align-items: start; }
+.home-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; padding-top: 40px; padding-bottom: 40px; align-items: start; }
 .portrait { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
 .btn-cv {
   display: block; text-align: center; margin-top: 20px; padding: 10px 16px;
