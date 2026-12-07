@@ -139,7 +139,7 @@ a:hover { color: var(--maroon-dark); text-decoration-thickness: 2px; }
 .news-who { font-size: .92rem; }
 
 /* news_style: section (a News section below the bio) */
-.news-section { padding: 48px 0 8px; }
+.news-section { padding: 32px 0 8px; }
 .news-section h2 { font-weight: 400; color: var(--accent); font-size: 1.6rem; margin: 0 0 18px; }
 .news-section ol { border-left: 2px solid var(--line); }
 .news-section li { position: relative; padding: 0 0 22px 24px; }
